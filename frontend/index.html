@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User App</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      text-align: center;
+    }
+    .container {
+      width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>User Management</h2>
+
+  <input id="name" placeholder="Enter Name">
+  <input id="email" placeholder="Enter Email">
+  <button onclick="addUser()">Add User</button>
+
+  <h3>Users List</h3>
+  <table border="1" id="table"></table>
+</div>
+
+<script>
+const API = "http://13.200.255.86:3000";
+
+// Add user
+function addUser() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+
+  fetch(API + "/add-user", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email })
+  })
+  .then(res => res.text())
+  .then(() => {
+    loadUsers();
+  });
+}
+
+// Load users
+function loadUsers() {
+  fetch(API + "/users")
+    .then(res => res.json())
+    .then(data => {
+      let html = "<tr><th>ID</th><th>Name</th><th>Email</th></tr>";
+      data.forEach(u => {
+        html += `<tr><td>${u.id}</td><td>${u.name}</td><td>${u.email}</td></tr>`;
+      });
+      document.getElementById("table").innerHTML = html;
+    });
+}
+
+loadUsers();
+</script>
+
+</body>
+</html>
