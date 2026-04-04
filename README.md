@@ -1,10 +1,8 @@
 # 🚀 Docker Full Stack Web Application (Frontend + Backend + MySQL)
 
----
-
 ## 📌 Project Overview
 
-This project demonstrates a **containerized full-stack web application** using **Docker and Docker Compose**.
+This project demonstrates a **containerized full-stack web application** using Docker and Docker Compose.
 
 The application consists of:
 
@@ -19,11 +17,13 @@ All components run inside separate containers and communicate with each other.
 ## 🧭 Architecture Overview
 
 Frontend (Nginx - Port 80)
-│
-▼
+
+↓
+
 Backend (Node.js - Port 3000)
-│
-▼
+
+↓
+
 MySQL Database
 
 👉 Frontend sends API requests to Backend
@@ -74,12 +74,12 @@ docker-full-stack-db-project
 
 ## ⚙️ Application Flow
 
-1️⃣ User enters data in frontend UI
-2️⃣ Frontend sends request to backend API
-3️⃣ Backend processes request
-4️⃣ Backend stores/fetches data from MySQL
-5️⃣ Data is returned to frontend
-6️⃣ User sees updated data
+1. User enters data in frontend UI
+2. Frontend sends request to backend API
+3. Backend processes request
+4. Backend stores/fetches data from MySQL
+5. Data is returned to frontend
+6. User sees updated data
 
 ---
 
@@ -87,20 +87,20 @@ docker-full-stack-db-project
 
 ### 🔹 Services
 
-* **Frontend**
+**Frontend**
 
-  * Built using Nginx
-  * Runs on port 80
+* Built using Nginx
+* Runs on port 80
 
-* **Backend**
+**Backend**
 
-  * Node.js application
-  * Runs on port 3000
+* Node.js application
+* Runs on port 3000
 
-* **MySQL**
+**MySQL**
 
-  * Stores user data
-  * Uses volume for data persistence
+* Stores user data
+* Uses volume for data persistence
 
 ---
 
@@ -121,17 +121,11 @@ docker-compose up -d
 
 ## 🌐 Access Application
 
-* Frontend →
-
-```
+**Frontend:**
 http://<EC2-PUBLIC-IP>
-```
 
-* Backend API →
-
-```
+**Backend API:**
 http://<EC2-PUBLIC-IP>:3000/users
-```
 
 ---
 
@@ -141,19 +135,13 @@ http://<EC2-PUBLIC-IP>:3000/users
 
 ![EC2](screenshots/aws-ec2-instance.png)
 
----
-
 ### 🟢 Project Folder Structure
 
 ![Structure](screenshots/project-folder-structure.png)
 
----
-
 ### 🟢 Frontend User Interface
 
 ![Frontend](screenshots/frontend-user-interface.png)
-
----
 
 ### 🟢 Backend API Response
 
@@ -173,9 +161,6 @@ http://<EC2-PUBLIC-IP>:3000/users
 
 ---
 
-
 ## 👨‍💻 Author
 
 Developed as part of hands-on practice to strengthen **Docker, AWS, and DevOps concepts** and build real-world deployment experience.
-
----
